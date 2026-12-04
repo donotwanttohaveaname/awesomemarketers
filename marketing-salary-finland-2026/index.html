@@ -2525,6 +2525,56 @@ details.see-data .bar-list .bar-row:hover .bar-row-fill { filter: brightness(1.1
 details.see-data .bar-list .bar-row-label { transition: color 0.15s ease; }
 details.see-data .bar-list .bar-row-fill { transition: filter 0.15s ease; }
 
+
+/* One-screen pass, 2026-12-04. The calculator sits in two columns on desktop: answers on the left,
+   the estimate on the right, so changing an answer never pushes the number off the screen.
+   The explanation and the multiplier table open on demand. */
+.pk-details { margin-top: 0.75rem; text-align: center; }
+.pk-details > summary { list-style: none; margin-top: 0; }
+.pk-details > summary::-webkit-details-marker { display: none; }
+.pk-details[open] > summary { margin-bottom: 0.75rem; }
+.pk-details .pk-how-to-read, .pk-details .pk-breakdown { text-align: left; }
+@media (min-width: 901px) {
+  .picker-cols { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2.5rem; align-items: center; }
+  .picker-inputs .picker-q { margin-bottom: 0.875rem; }
+  .picker-inputs .picker-controls { grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .picker-inputs .picker-field label { margin-bottom: 0.3125rem; }
+  .picker-inputs .pk-optional-note { margin: 0.5rem 0 0; }
+  .picker-cols .picker-result { padding: 0; }
+  .picker { padding: 1.25rem 1.75rem; }
+  .picker-inputs .picker-q { margin-bottom: 0.625rem; }
+  .picker-inputs .picker-controls-optional { margin-top: 0; margin-bottom: 0; }
+  .picker-inputs .pk-optional-note { padding: 0.5rem 0.75rem; }
+  .pk-details { margin-top: 0.5rem; }
+
+  /* Every chart card is trimmed to about 36rem, so it fits a laptop screen under the sticky bars.
+     Only spacing changes: no size, colour or content. Budget: (window height - 10rem of bars). */
+  .quad-tile { padding: 1.75rem 2rem 1.5rem; }
+  .hit-hero { margin: 0.75rem 0 0.5rem; }
+  .hit-list { gap: 0.375rem; }
+  .hit-row { padding: 0.5rem 0.875rem; }
+  #pay .card.feature .headline-chart-sub { margin-bottom: 0.5rem; }
+  #pay .paygrid-header { margin: 0.75rem 0 0.875rem; }
+  #pay .paygrid-1d { gap: 0.25rem; }
+  #pay .pg1-row { padding: 0.25rem 0.5rem; }
+  #pay .pg1-track { height: 1.875rem; }
+  #roles .headline-chart-sub { margin-bottom: 0.5rem; }
+  #roles .rolepay-row { grid-template-columns: 14.75rem 1fr; padding: 2px 0.5rem; }
+  #roles .rolepay-label { white-space: nowrap; }
+  #roles .rolepay-axis { margin-left: 15.75rem; }
+  #roles .rolepay-track { height: 1.125rem; }
+  #unexpected .card.feature .headline-chart-sub { margin-bottom: 0.625rem; }
+  .ceiling4 { margin-top: 1.25rem; }
+  .twox2 { padding: 0.5rem 0; }
+  .twox2 .cell { padding: 1.125rem 1.5rem; }
+  #finnish .card > p { margin-top: 0.875rem !important; }
+  #means .grid-3 { gap: 1.25rem; }
+  .takeaway { padding: 1.375rem 1.5rem; }
+  .takeaway-num { margin-bottom: 0.5rem; }
+  #compare .card .headline-chart-sub { margin-bottom: 0.5rem; }
+  .mma-box { padding: 1.5rem 2rem; }
+  .mma-box > div:last-child { margin-top: 1rem !important; padding-top: 1rem !important; }
+}
 </style>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="v+iaH6te11+I1abIeDwOEw" async></script>
 </head>
@@ -2582,44 +2632,51 @@ details.see-data .bar-list .bar-row-fill { transition: filter 0.15s ease; }
 <section id="picker" class="section" style="padding: 0.5rem 0 1.5rem;">
   <div class="wrap">
     <div class="picker">
-      <div class="picker-q">Start here: what should your role pay?</div>
-      <div class="picker-controls">
-        <div class="picker-field">
-          <label>Company type</label>
-          <select id="pk-co"><option value="Tech — Growth / Scale-up">Tech &mdash; Growth / Scale-up</option><option value="Tech — Startup (< 50 employees)">Tech &mdash; Startup (&lt; 50 employees)</option><option value="Enterprise / Corporate">Enterprise / Corporate</option><option value="Agency / Consultancy">Agency / Consultancy</option><option value="SME or Non-profit">SME or Non-profit</option></select>
+      <div class="picker-cols">
+        <div class="picker-inputs">
+        <div class="picker-q">Start here: what should your role pay?</div>
+        <div class="picker-controls">
+          <div class="picker-field">
+            <label>Company type</label>
+            <select id="pk-co"><option value="Tech — Growth / Scale-up">Tech &mdash; Growth / Scale-up</option><option value="Tech — Startup (< 50 employees)">Tech &mdash; Startup (&lt; 50 employees)</option><option value="Enterprise / Corporate">Enterprise / Corporate</option><option value="Agency / Consultancy">Agency / Consultancy</option><option value="SME or Non-profit">SME or Non-profit</option></select>
+          </div>
+          <div class="picker-field">
+            <label>Years of experience</label>
+            <select id="pk-exp"><option value="0 to 2 years">0 to 2 years</option><option value="3 to 6 years" selected>3 to 6 years</option><option value="7 to 10 years">7 to 10 years</option><option value="11+ years">11+ years</option></select>
+          </div>
+          <div class="picker-field">
+            <label>Do you manage people?</label>
+            <select id="pk-mg"><option value="Manages people">Manages people</option><option value="Does not manage people" selected>Does not manage people</option></select>
+          </div>
         </div>
-        <div class="picker-field">
-          <label>Years of experience</label>
-          <select id="pk-exp"><option value="0 to 2 years">0 to 2 years</option><option value="3 to 6 years" selected>3 to 6 years</option><option value="7 to 10 years">7 to 10 years</option><option value="11+ years">11+ years</option></select>
+        <div class="picker-controls picker-controls-optional">
+          <div class="picker-field">
+            <label>Strongest area of expertise <span class="opt-tag">optional &middot; rougher estimate</span></label>
+            <select id="pk-skill"><option value="">Skip (recommended for best accuracy)</option><option value="Marketing Strategy">Marketing Strategy</option><option value="Content &amp; SEO">Content &amp; SEO</option><option value="Growth Marketing">Growth Marketing</option><option value="Product Marketing">Product Marketing</option><option value="Branding &amp; Brand Strategy">Branding &amp; Brand Strategy</option><option value="Social Media">Social Media</option><option value="PR &amp; Communications">PR &amp; Communications</option><option value="Advertising &amp; Paid Acquisition">Advertising &amp; Paid Acquisition</option><option value="CRM Management">CRM Management</option><option value="Marketing Ops">Marketing Ops</option><option value="Email Marketing">Email Marketing</option><option value="AI Prompting &amp; Workflow Automation">AI Prompting &amp; Workflow Automation</option><option value="Design">Design</option><option value="Performance Marketing">Performance Marketing</option><option value="Copywriting">Copywriting</option><option value="Events (Online &amp; In-person)">Events (Online &amp; In-person)</option><option value="People Management / Leadership">People Management / Leadership</option><option value="Analytics &amp; Data">Analytics &amp; Data</option><option value="Video / Podcast Production">Video / Podcast Production</option></select>
+          </div>
+          <div class="picker-field">
+            <label>Planning to learn AI in 2026? <span class="opt-tag">optional &middot; rougher estimate</span></label>
+            <select id="pk-ai"><option value="">Skip (recommended for best accuracy)</option><option value="Yes, prioritising AI in 2026">Yes, prioritising AI in 2026</option><option value="No, not currently focused on AI">No, not currently focused on AI</option></select>
+          </div>
         </div>
-        <div class="picker-field">
-          <label>Do you manage people?</label>
-          <select id="pk-mg"><option value="Manages people">Manages people</option><option value="Does not manage people" selected>Does not manage people</option></select>
+        <div class="pk-optional-note">Adding an expertise or AI signal makes the prediction less precise on average. They&rsquo;re here if you want to explore how those factors shift pay, not for precision.</div>
+        </div>
+        <div class="picker-result">
+          <div class="picker-phrase" id="pk-phrase"></div>
+          <div class="picker-big" id="pk-big">--</div>
+          <div class="picker-range" id="pk-range"></div>
+          <div class="picker-sub" id="pk-sub"></div>
+          <div class="pictogram pictogram-deciles" id="pk-pictogram" style="margin-top: 0.75rem;"></div>
+          <div id="pk-pictogram-caption" style="font-size:0.75rem;color:#6B7280;margin-top:0.375rem;text-align:center;">Each figure is a decile of Finnish marketing pay in this survey.</div>
         </div>
       </div>
-      <div class="picker-controls picker-controls-optional">
-        <div class="picker-field">
-          <label>Strongest area of expertise <span class="opt-tag">optional &middot; rougher estimate</span></label>
-          <select id="pk-skill"><option value="">Skip (recommended for best accuracy)</option><option value="Marketing Strategy">Marketing Strategy</option><option value="Content &amp; SEO">Content &amp; SEO</option><option value="Growth Marketing">Growth Marketing</option><option value="Product Marketing">Product Marketing</option><option value="Branding &amp; Brand Strategy">Branding &amp; Brand Strategy</option><option value="Social Media">Social Media</option><option value="PR &amp; Communications">PR &amp; Communications</option><option value="Advertising &amp; Paid Acquisition">Advertising &amp; Paid Acquisition</option><option value="CRM Management">CRM Management</option><option value="Marketing Ops">Marketing Ops</option><option value="Email Marketing">Email Marketing</option><option value="AI Prompting &amp; Workflow Automation">AI Prompting &amp; Workflow Automation</option><option value="Design">Design</option><option value="Performance Marketing">Performance Marketing</option><option value="Copywriting">Copywriting</option><option value="Events (Online &amp; In-person)">Events (Online &amp; In-person)</option><option value="People Management / Leadership">People Management / Leadership</option><option value="Analytics &amp; Data">Analytics &amp; Data</option><option value="Video / Podcast Production">Video / Podcast Production</option></select>
-        </div>
-        <div class="picker-field">
-          <label>Planning to learn AI in 2026? <span class="opt-tag">optional &middot; rougher estimate</span></label>
-          <select id="pk-ai"><option value="">Skip (recommended for best accuracy)</option><option value="Yes, prioritising AI in 2026">Yes, prioritising AI in 2026</option><option value="No, not currently focused on AI">No, not currently focused on AI</option></select>
-        </div>
-      </div>
-      <div class="pk-optional-note">Adding an expertise or AI signal makes the prediction less precise on average. They&rsquo;re here if you want to explore how those factors shift pay, not for precision.</div>
-      <div class="picker-result">
-        <div class="picker-phrase" id="pk-phrase"></div>
-        <div class="picker-big" id="pk-big">--</div>
-        <div class="picker-range" id="pk-range"></div>
-        <div class="picker-sub" id="pk-sub"></div>
+      <details class="pk-details">
+        <summary class="ws-detail-toggle">How to read this number, and how it is built</summary>
         <div class="pk-how-to-read">
           <strong>How to read this:</strong> the big number is a central estimate based on 2026 + 2022 survey data, capped to the range real respondents with your profile actually reported. The range below it is where <span id="pk-coverage-pct">65%</span> of real marketers with your profile land. Individual pay varies by company size, title, bonuses, and other signals this tool can&rsquo;t see. Use it as a ballpark, not a verdict.
         </div>
         <div id="pk-breakdown" class="pk-breakdown"></div>
-        <div class="pictogram pictogram-deciles" id="pk-pictogram" style="margin-top: 0.75rem;"></div>
-        <div id="pk-pictogram-caption" style="font-size:0.75rem;color:#6B7280;margin-top:0.375rem;text-align:center;">Each figure is a decile of Finnish marketing pay in this survey.</div>
-      </div>
+      </details>
     </div>
   </div>
 </section>
