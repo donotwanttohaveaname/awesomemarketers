@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- am-scale:v1 -->
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -25,7 +26,7 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="03433979-1ae8-4c85-9096-8b4da9cf02b3"></script>
   <style>
     .events-hero {
-      padding: 160px 24px 40px;
+      padding: 10rem 1.5rem 2.5rem;
       text-align: center;
       position: relative;
       background:
@@ -37,28 +38,28 @@
       font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 700;
       color: var(--gray-800);
-      margin-bottom: 12px;
+      margin-bottom: 0.75rem;
     }
     .events-hero__desc {
       font-size: 1.1rem;
       color: var(--gray-500);
-      max-width: 520px;
-      margin: 0 auto 24px;
+      max-width: 32.5rem;
+      margin: 0 auto 1.5rem;
       line-height: 1.6;
     }
     .events-hero__actions {
       display: flex;
-      gap: 12px;
+      gap: 0.75rem;
       justify-content: center;
       flex-wrap: wrap;
     }
     .events-hero__btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 24px;
-      border-radius: 100px;
-      font-size: 0.9rem;
+      gap: 0.375rem;
+      padding: 0.625rem 1.5rem;
+      border-radius: 6.25rem;
+      font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.2s;
@@ -85,18 +86,18 @@
     /* Month filter */
     .events-months {
       display: flex;
-      gap: 8px;
+      gap: 0.5rem;
       justify-content: center;
-      padding: 0 24px 32px;
+      padding: 0 1.5rem 2rem;
       flex-wrap: wrap;
     }
     .events-months__btn {
-      padding: 6px 20px;
-      border-radius: 100px;
+      padding: 0.375rem 1.25rem;
+      border-radius: 6.25rem;
       border: 1px solid var(--gray-200);
       background: var(--white);
       font-family: var(--font-body);
-      font-size: 0.85rem;
+      font-size: 0.925rem;
       font-weight: 500;
       color: var(--gray-500);
       cursor: pointer;
@@ -114,9 +115,9 @@
 
     /* Event list */
     .events-list {
-      max-width: 800px;
+      max-width: 50rem;
       margin: 0 auto;
-      padding: 0 24px 60px;
+      padding: 0 1.5rem 3.75rem;
     }
     .events-month-label {
       font-family: var(--font-heading);
@@ -125,8 +126,8 @@
       color: var(--gray-500);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin: 32px 0 16px;
-      padding-bottom: 8px;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--gray-100);
     }
     .events-month-label:first-child {
@@ -136,10 +137,10 @@
     /* Event card */
     .event-card {
       display: flex;
-      gap: 20px;
-      padding: 20px;
-      margin-bottom: 12px;
-      border-radius: 16px;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      margin-bottom: 0.75rem;
+      border-radius: 1rem;
       background: var(--white);
       border: 1px solid var(--gray-100);
       text-decoration: none;
@@ -149,12 +150,12 @@
     }
     .event-card:hover {
       border-color: var(--purple);
-      box-shadow: 0 4px 20px rgba(166, 21, 255, 0.08);
+      box-shadow: 0 0.25rem 1.25rem rgba(166, 21, 255, 0.08);
       transform: translateY(-2px);
     }
     .event-card__date {
       flex-shrink: 0;
-      width: 60px;
+      width: 3.75rem;
       text-align: center;
     }
     .event-card__day {
@@ -168,7 +169,7 @@
       background-clip: text;
     }
     .event-card__month {
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -176,7 +177,7 @@
       margin-top: 2px;
     }
     .event-card__weekday {
-      font-size: 0.7rem;
+      font-size: 0.85rem;
       color: var(--gray-300);
       margin-top: 2px;
     }
@@ -189,14 +190,14 @@
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--gray-800);
-      margin-bottom: 6px;
+      margin-bottom: 0.375rem;
       line-height: 1.3;
     }
     .event-card__desc {
-      font-size: 0.85rem;
+      font-size: 0.925rem;
       color: var(--gray-500);
       line-height: 1.5;
-      margin-bottom: 10px;
+      margin-bottom: 0.625rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -204,18 +205,18 @@
     }
     .event-card__meta {
       display: flex;
-      gap: 12px;
+      gap: 0.75rem;
       flex-wrap: wrap;
       align-items: center;
     }
     .event-card__tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.75rem;
+      gap: 0.25rem;
+      font-size: 0.875rem;
       font-weight: 500;
-      padding: 3px 10px;
-      border-radius: 100px;
+      padding: 3px 0.625rem;
+      border-radius: 6.25rem;
       background: var(--gray-50);
       color: var(--gray-600);
     }
@@ -245,11 +246,11 @@
       position: relative;
       background: var(--gradient);
       border: none;
-      padding: 28px;
-      gap: 24px;
-      margin-bottom: 24px;
+      padding: 1.75rem;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
       overflow: hidden;
-      box-shadow: 0 10px 40px rgba(166, 21, 255, 0.25);
+      box-shadow: 0 0.625rem 2.5rem rgba(166, 21, 255, 0.25);
     }
     .event-card--ours::before {
       content: "";
@@ -260,15 +261,15 @@
     }
     .event-card--ours > * { position: relative; z-index: 1; }
     .event-card--ours:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 60px rgba(166, 21, 255, 0.35);
+      transform: translateY(-0.25rem);
+      box-shadow: 0 1.125rem 3.75rem rgba(166, 21, 255, 0.35);
       border: none;
     }
     .event-card--ours .event-card__date {
       background: rgba(255,255,255,0.18);
-      border-radius: 12px;
-      padding: 14px 6px;
-      backdrop-filter: blur(6px);
+      border-radius: 0.75rem;
+      padding: 0.875rem 0.375rem;
+      backdrop-filter: blur(0.375rem);
     }
     .event-card--ours .event-card__day {
       background: #fff;
@@ -283,42 +284,42 @@
       color: #fff;
       font-size: 1.35rem;
       line-height: 1.25;
-      margin-bottom: 8px;
+      margin-bottom: 0.5rem;
     }
     .event-card--ours .event-card__desc {
       color: rgba(255,255,255,0.94);
-      font-size: 0.95rem;
+      font-size: 0.975rem;
       -webkit-line-clamp: 3;
     }
     .event-card--ours .event-card__tag {
       background: rgba(255,255,255,0.22);
       color: #fff;
       font-weight: 600;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(0.25rem);
     }
     .event-card--ours .event-card__tag--free {
       background: #fff;
       color: var(--purple);
     }
     .event-card--ours .event-card__arrow { color: #fff; font-size: 1.5rem; opacity: 0.9; }
-    .event-card--ours:hover .event-card__arrow { color: #fff; transform: translateX(5px); opacity: 1; }
+    .event-card--ours:hover .event-card__arrow { color: #fff; transform: translateX(0.3125rem); opacity: 1; }
     .event-card__ours-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 0.375rem;
       background: #fff;
       color: var(--purple);
       font-family: var(--font-heading);
-      font-size: 0.72rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 10px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6.25rem;
+      margin-bottom: 0.625rem;
     }
     @media (max-width: 640px) {
-      .event-card--ours { padding: 20px; gap: 14px; flex-wrap: wrap; }
+      .event-card--ours { padding: 1.25rem; gap: 0.875rem; flex-wrap: wrap; }
       .event-card--ours .event-card__title { font-size: 1.1rem; }
       .event-card--ours .event-card__day { font-size: 1.8rem; }
     }
@@ -326,11 +327,11 @@
     /* Community events section */
     .events-community {
       background: var(--gray-800);
-      padding: 60px 24px;
+      padding: 3.75rem 1.5rem;
       text-align: center;
     }
     .events-community__inner {
-      max-width: 900px;
+      max-width: 56.25rem;
       margin: 0 auto;
     }
     .events-community__title {
@@ -338,18 +339,18 @@
       font-size: 1.6rem;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 12px;
+      margin-bottom: 0.75rem;
     }
     .events-types {
       display: flex;
-      gap: 24px;
-      margin-top: 32px;
+      gap: 1.5rem;
+      margin-top: 2rem;
       text-align: left;
     }
     .events-types__item {
       flex: 1;
       display: flex;
-      gap: 12px;
+      gap: 0.75rem;
       align-items: flex-start;
     }
     .events-types__emoji {
@@ -360,24 +361,24 @@
     .events-types__item strong {
       display: block;
       color: var(--white);
-      font-size: 0.95rem;
-      margin-bottom: 4px;
+      font-size: 0.975rem;
+      margin-bottom: 0.25rem;
     }
     .events-types__item span {
-      font-size: 0.85rem;
+      font-size: 0.925rem;
       color: rgba(255,255,255,0.5);
       line-height: 1.5;
     }
     .events-community__desc {
       color: rgba(255,255,255,0.6);
-      font-size: 0.95rem;
+      font-size: 0.975rem;
       line-height: 1.6;
-      margin-bottom: 24px;
+      margin-bottom: 1.5rem;
     }
     .events-community__photo {
-      border-radius: 16px;
+      border-radius: 1rem;
       overflow: hidden;
-      margin-bottom: 32px;
+      margin-bottom: 2rem;
     }
     .events-community__photo img {
       width: 100%;
@@ -386,14 +387,14 @@
     .events-community__btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 12px 28px;
-      border-radius: 100px;
+      gap: 0.375rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6.25rem;
       background: var(--gradient);
       color: var(--white) !important;
       -webkit-text-fill-color: var(--white);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.975rem;
       text-decoration: none;
       transition: all 0.2s;
     }
@@ -405,7 +406,7 @@
     /* What people say: a corkboard of LinkedIn posts, each one taped up at a slight angle */
     .events-social {
       position: relative;
-      padding: 90px 24px 100px;
+      padding: 5.625rem 1.5rem 6.25rem;
       overflow: hidden;
     }
     .events-social::before {
@@ -419,8 +420,8 @@
     .events-social > * { position: relative; }
     .events-social__head {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 48px;
+      max-width: 40rem;
+      margin: 0 auto 3rem;
     }
     .events-social__title {
       font-family: var(--font-heading);
@@ -428,7 +429,7 @@
       letter-spacing: -0.02em;
       font-weight: 700;
       color: var(--gray-900);
-      margin: 14px 0 12px;
+      margin: 0.875rem 0 0.75rem;
     }
     .events-social__sub {
       color: var(--gray-500);
@@ -463,21 +464,21 @@
     .events__post:nth-child(4n + 1) { --tilt: 1.3deg; }
     .is-animated .events__post.is-in { opacity: 1; transform: rotate(var(--tilt)); }
     .events__post:hover, .is-animated .events__post.is-in:hover {
-      transform: rotate(0deg) translateY(-6px);
-      box-shadow: 0 18px 60px rgba(166, 21, 255, 0.18);
+      transform: rotate(0deg) translateY(-0.375rem);
+      box-shadow: 0 1.125rem 3.75rem rgba(166, 21, 255, 0.18);
       z-index: 2;
     }
     /* the strip of tape */
     .events__post::before {
       content: "";
       position: absolute;
-      top: -11px; left: 50%;
-      width: 92px; height: 24px;
-      margin-left: -46px;
+      top: -0.6875rem; left: 50%;
+      width: 5.75rem; height: 1.5rem;
+      margin-left: -2.875rem;
       background: linear-gradient(135deg, rgba(255, 180, 82, 0.9), rgba(166, 21, 255, 0.8));
       border-radius: 3px;
       transform: rotate(-3deg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 0.375rem rgba(0, 0, 0, 0.1);
       z-index: 2;
     }
     .events__post:nth-child(even)::before { transform: rotate(3deg); background: linear-gradient(135deg, rgba(166, 21, 255, 0.8), rgba(255, 180, 82, 0.9)); }
@@ -500,27 +501,27 @@
     /* Empty state for community events */
     .events-empty {
       text-align: center;
-      padding: 40px 20px;
+      padding: 2.5rem 1.25rem;
       color: var(--gray-300);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     @media (max-width: 768px) {
       .events-hero {
-        padding: 180px 20px 32px;
+        padding: 11.25rem 1.25rem 2rem;
       }
       .events__posts-grid {
         columns: 1;
       }
       .events__post { --tilt: 0deg !important; margin-bottom: 22px; }
-      .events-social { padding: 64px 20px 72px; }
+      .events-social { padding: 4rem 1.25rem 4.5rem; }
       .events-types {
         flex-direction: column;
-        gap: 20px;
+        gap: 1.25rem;
       }
       .event-card {
-        gap: 14px;
-        padding: 16px;
+        gap: 0.875rem;
+        padding: 1rem;
       }
       .event-card__desc {
         -webkit-line-clamp: 3;
@@ -638,7 +639,7 @@
   <!-- Event list -->
   <div class="events-list" id="eventsList">
 
-    <p style="text-align: center; font-size: 0.82rem; color: var(--gray-500); margin-bottom: 24px;">These events are not organized by us, unless stated otherwise. We just collect them so you don't have to look everywhere.</p>
+    <p style="text-align: center; font-size: 0.91rem; color: var(--gray-500); margin-bottom: 1.5rem;">These events are not organized by us, unless stated otherwise. We just collect them so you don't have to look everywhere.</p>
 
     <div class="events-month-label" data-group="apr">April 2026</div>
 
@@ -1452,58 +1453,58 @@
     </div>
     <div class="events__posts-grid">
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7523359773430337536" style="height:916px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7523359773430337536" style="height:975px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522039188595322880" style="height:1511px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522039188595322880" style="height:1639px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522006634714378240" style="height:1511px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522006634714378240" style="height:1639px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522019646095384576" style="height:1133px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522019646095384576" style="height:1240px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522168252492525568" style="height:902px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7522168252492525568" style="height:1009px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7459465047728230400" style="height:1565px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7459465047728230400" style="height:1576px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7458455666211475458" style="height:1376px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7458455666211475458" style="height:1408px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7458503975735234561" style="height:809px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7458503975735234561" style="height:820px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7458495778492399616" style="height:1250px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7458495778492399616" style="height:1240px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7438111703864614912" style="height:956px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7438111703864614912" style="height:946px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422357704771256320" style="height:713px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422357704771256320" style="height:712px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422186952583577600" style="height:1630px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422186952583577600" style="height:1659px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422186610764447745" style="height:1376px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422186610764447745" style="height:1366px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422209421159784448" style="height:1439px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422209421159784448" style="height:1471px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7437138010971746306" style="height:1324px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7437138010971746306" style="height:1338px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7432500898687442944" style="height:1076px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7432500898687442944" style="height:1067px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7402667328078995456" style="height:706px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7402667328078995456" style="height:683px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
       <div class="events__post">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422671519044239363" style="height:1278px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7422671519044239363" style="height:1245px;" loading="lazy" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
       </div>
     </div>
   </section>
@@ -1559,7 +1560,7 @@
       const visibleCards = document.querySelectorAll('.event-card[data-date]:not([style*="display: none"])');
       if (visibleCards.length === 0) {
         const msg = document.createElement('p');
-        msg.style.cssText = 'text-align:center; color:var(--gray-300); padding:40px 20px; font-size:0.95rem;';
+        msg.style.cssText = 'text-align:center; color:var(--gray-300); padding:2.5rem 1.25rem; font-size:0.9875rem;';
         msg.textContent = 'No upcoming events right now. Check back soon or follow us on LinkedIn.';
         document.getElementById('eventsList').appendChild(msg);
       }
