@@ -2414,6 +2414,67 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; font-weight
   color: #9D0640;
 }
 
+/* Photo reel above the homepage call to action: the latest event we hosted, drifting past */
+.section--cta-reel { padding-top: 2.5rem; padding-bottom: 4.5rem; }
+.reel {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 1.5rem 0 1.75rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.reel__track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: reel-drift 80s linear infinite;
+}
+.reel:hover .reel__track, .reel:focus-within .reel__track { animation-play-state: paused; }
+.reel__shot {
+  --tilt: -1.4deg;
+  flex: 0 0 auto;
+  display: block;
+  width: 21rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+  transform: rotate(var(--tilt));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s;
+}
+.reel__shot:nth-child(even) { --tilt: 1.4deg; margin-top: 1.25rem; }
+.reel__shot:hover { transform: rotate(0deg) scale(1.03); border-color: rgba(255, 180, 82, 0.7); }
+.reel__shot:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.reel__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* half the track plus half a gap: the copy lands exactly where the first set started */
+@keyframes reel-drift { to { transform: translateX(calc(-50% - 0.625rem)); } }
+.reel__caption {
+  position: relative;
+  z-index: 1;
+  color: var(--gray-400);
+  font-size: 0.975rem;
+  line-height: 1.6;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.5rem;
+  max-width: 46rem;
+}
+.reel__caption a { color: var(--orange); text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+.reel__caption a:hover { color: var(--white); }
+@media (max-width: 768px) {
+  .section--cta-reel { padding-top: 2rem; padding-bottom: 4rem; }
+  .reel__shot { width: 15.5rem; }
+  .reel__track { gap: 0.875rem; }
+  @keyframes reel-drift { to { transform: translateX(calc(-50% - 0.4375rem)); } }
+  .reel__caption { margin-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .reel__track { animation: none; padding: 0 1.5rem; }
+  .reel__shot { transition: none; }
+}
+
 /* LinkedIn wall on the homepage: a sideways strip of the newest posts, cards tilted like pinned notes */
 .wall { background: var(--white); overflow: hidden; padding-bottom: 5rem; }
 .wall__header { margin-bottom: 2.25rem; }

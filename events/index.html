@@ -498,6 +498,184 @@
       .events__post:hover { transform: none; }
     }
 
+    /* Last event in photos, then the year's list. Dark, between "Our community events" and the corkboard. */
+    .events-year {
+      background: var(--gray-900);
+      color: var(--white);
+      padding: 3.5rem 1.5rem 2.5rem;
+      scroll-margin-top: 7.25rem;
+    }
+    .events-year + .events-year { padding-top: 1.5rem; padding-bottom: 4rem; }
+    .events-year__inner { max-width: 62rem; margin: 0 auto; }
+    .events-year__head { text-align: center; max-width: 48rem; margin: 0 auto 1.75rem; }
+    .events-year__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      text-wrap: balance;
+    }
+    .events-year__sub { color: rgba(255,255,255,0.64); font-size: 1.05rem; line-height: 1.6; margin: 0; text-wrap: balance; }
+
+    /* the photos: one big, seven small, one note */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas: "a a b c" "a a d t" "e f g h";
+      gap: 0.75rem;
+    }
+    .shots__item {
+      position: relative;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: var(--gray-800);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 9;
+    }
+    .shots__item:nth-child(1) { grid-area: a; aspect-ratio: auto; }
+    .shots__item:nth-child(2) { grid-area: b; }
+    .shots__item:nth-child(3) { grid-area: c; }
+    .shots__item:nth-child(4) { grid-area: d; }
+    .shots__item:nth-child(5) { grid-area: e; }
+    .shots__item:nth-child(6) { grid-area: f; }
+    .shots__item:nth-child(7) { grid-area: g; }
+    .shots__item:nth-child(8) { grid-area: h; }
+    .shots__item img {
+      display: block;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .shots__item:hover img { transform: scale(1.045); }
+    .shots__item:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .shots__note {
+      grid-area: t;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem 1.125rem;
+      border-radius: 0.875rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+    }
+    .shots__note-date {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 0.375rem;
+    }
+    .shots__note-text { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.45; margin: 0; }
+
+    /* a photo, big */
+    .lightbox {
+      width: 100vw; height: 100vh;
+      max-width: none; max-height: none;
+      margin: 0; padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--white);
+    }
+    .lightbox[open] { display: grid; place-items: center; }
+    .lightbox::backdrop { background: rgba(10, 10, 10, 0.94); }
+    .lightbox__img {
+      max-width: min(92vw, 100rem);
+      max-height: 84vh;
+      border-radius: 0.75rem;
+      box-shadow: 0 1.5rem 5rem rgba(0,0,0,0.6);
+    }
+    .lightbox__btn {
+      position: fixed;
+      display: grid; place-items: center;
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(23,23,23,0.7);
+      color: var(--white);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .lightbox__btn:hover { border-color: var(--orange); background: rgba(23,23,23,0.95); }
+    .lightbox__btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .lightbox__btn--close { top: 1.25rem; right: 1.25rem; }
+    .lightbox__btn--prev { left: 1.25rem; top: 50%; margin-top: -1.5rem; }
+    .lightbox__btn--next { right: 1.25rem; top: 50%; margin-top: -1.5rem; }
+    .lightbox__count {
+      position: fixed; left: 0; right: 0; bottom: 1.25rem;
+      margin: 0; text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* the year, newest first */
+    .year-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .year-list__row {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr) auto;
+      gap: 0.25rem 1.5rem;
+      align-items: center;
+      padding: 0.7rem 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      transition: background 0.2s;
+    }
+    .year-list__row:hover { background: rgba(255,255,255,0.04); }
+    .year-list__date {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--orange);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .year-list__title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.1rem;
+      line-height: 1.3;
+      color: var(--white);
+      text-decoration: none;
+    }
+    a.year-list__title:hover { color: var(--orange); }
+    a.year-list__title:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 3px; }
+    .year-list__desc { color: rgba(255,255,255,0.64); font-size: 0.95rem; line-height: 1.5; margin: 0.2rem 0 0; }
+    .year-list__desc a { color: var(--orange); text-decoration: underline; text-underline-offset: 0.2em; }
+    .year-list__where { text-align: right; font-size: 0.9rem; color: rgba(255,255,255,0.64); line-height: 1.5; white-space: nowrap; }
+    .year-list__kind {
+      display: inline-block;
+      padding: 0.15rem 0.7rem;
+      border-radius: 6.25rem;
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    @media (max-width: 768px) {
+      .events-year { padding: 3rem 1.25rem 2rem; }
+      .events-year + .events-year { padding-bottom: 3.5rem; }
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f g" "h t"; gap: 0.5rem; }
+      .shots__item:nth-child(1) { aspect-ratio: 16 / 9; }
+      .shots__note { padding: 0.75rem; }
+      .shots__note-text { font-size: 0.86rem; }
+      .year-list__row { grid-template-columns: 3.75rem minmax(0, 1fr); align-items: start; }
+      .year-list__where { grid-column: 2; text-align: left; white-space: normal; }
+      .year-list__kind { margin: 0.25rem 0.375rem 0 0; }
+      .year-list__where br { display: none; }
+      .lightbox__btn--prev, .lightbox__btn--next { top: auto; bottom: 1rem; margin-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shots__item img, .year-list__row, .lightbox__btn { transition: none; }
+      .shots__item:hover img { transform: none; }
+    }
+
     /* Empty state for community events */
     .events-empty {
       text-align: center;
@@ -1444,6 +1622,106 @@
     </div>
   </section>
 
+  <!-- The latest event we hosted, in photos. Swap the photos and the heading after the next event. -->
+  <section class="events-year" id="latest">
+    <div class="events-year__inner">
+      <div class="events-year__head">
+        <h2 class="events-year__title">Last time, at <span class="gradient-text">Meridian</span></h2>
+        <p class="events-year__sub">16 November 2026. Marketing in the AI Era: When Everyone Can Build, Who Wins? Our Slush Week side event, in eight photos.</p>
+      </div>
+      <div class="shots" id="shots">
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/panel-blue.webp" aria-label="Open photo: Three panellists in white chairs listen as the moderator, standing with a tablet, asks a question in front of blue-lit glass walls"><img src="photos/2026-11-16-meridian/panel-blue-900.webp" srcset="photos/2026-11-16-meridian/panel-blue-900.webp 900w, photos/2026-11-16-meridian/panel-blue.webp 1800w" sizes="(max-width: 768px) 100vw, 31rem" alt="Three panellists in white chairs listen as the moderator, standing with a tablet, asks a question in front of blue-lit glass walls" width="900" height="506"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/opening-words.webp" aria-label="Open photo: A speaker with a clip-on microphone and a note in her hands welcomes the room before the panel"><img src="photos/2026-11-16-meridian/opening-words-900.webp" alt="A speaker with a clip-on microphone and a note in her hands welcomes the room before the panel" width="900" height="506" loading="lazy"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/wine-and-pizza.webp" aria-label="Open photo: Three guests talking after the panel, one with a slice of pizza, another with a glass of white wine"><img src="photos/2026-11-16-meridian/wine-and-pizza-900.webp" alt="Three guests talking after the panel, one with a slice of pizza, another with a glass of white wine" width="900" height="506" loading="lazy"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/panel-and-room.webp" aria-label="Open photo: The panel seen from the back of a full room, the audience in silhouette"><img src="photos/2026-11-16-meridian/panel-and-room-900.webp" alt="The panel seen from the back of a full room, the audience in silhouette" width="900" height="506" loading="lazy"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/good-conversation.webp" aria-label="Open photo: Three guests in conversation, one of them laughing"><img src="photos/2026-11-16-meridian/good-conversation-900.webp" alt="Three guests in conversation, one of them laughing" width="900" height="506" loading="lazy"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/mingling.webp" aria-label="Open photo: Guests talking in small groups after the talks"><img src="photos/2026-11-16-meridian/mingling-900.webp" alt="Guests talking in small groups after the talks" width="900" height="506" loading="lazy"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/the-room.webp" aria-label="Open photo: The audience in rows, listening to the panel under warm floor lamps"><img src="photos/2026-11-16-meridian/the-room-900.webp" alt="The audience in rows, listening to the panel under warm floor lamps" width="900" height="506" loading="lazy"></button>
+        <button type="button" class="shots__item" data-full="photos/2026-11-16-meridian/after-the-panel.webp" aria-label="Open photo: Three guests in conversation next to a mirror covered in polaroid photos"><img src="photos/2026-11-16-meridian/after-the-panel-900.webp" alt="Three guests in conversation next to a mirror covered in polaroid photos" width="900" height="506" loading="lazy"></button>
+        <div class="shots__note">
+          <p class="shots__note-date">16 Nov 2026</p>
+          <p class="shots__note-text">Meridian HQ, Ruoholahti. A panel, a Q&amp;A, then wine, pizza and a lot of talking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Everything we hosted this year, newest first. Add a row at the top after each event. -->
+  <section class="events-year" id="our-2026">
+    <div class="events-year__inner">
+      <div class="events-year__head">
+        <h2 class="events-year__title">What we ran in <span class="gradient-text">2026</span></h2>
+        <p class="events-year__sub">Seven events from April to November: talks, a panel, karaoke twice and one Christmas pint.</p>
+      </div>
+      <ol class="year-list" reversed>
+        <li class="year-list__row">
+          <span class="year-list__date">26 Nov</span>
+          <div>
+            <span class="year-list__title">🎄 Awesome Marketers Christmas Gathering</span>
+            <p class="year-list__desc">No agenda, no slides, one glass with the community. Hosted by Marcos Vinicius.</p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Afterwork</span><br>Henry's Pub</div>
+        </li>
+        <li class="year-list__row">
+          <span class="year-list__date">16 Nov</span>
+          <div>
+            <a class="year-list__title" href="https://luma.com/2bdt8qhe" target="_blank" rel="noopener">Marketing in the AI Era: When Everyone Can Build, Who Wins?</a>
+            <p class="year-list__desc">Slush Week panel with Maxine Buchert, Otso Karvinen and Roman Pikalenko. <a href="#latest">See the photos</a></p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Panel</span><br>Meridian HQ, Ruoholahti</div>
+        </li>
+        <li class="year-list__row">
+          <span class="year-list__date">30 Oct</span>
+          <div>
+            <a class="year-list__title" href="https://luma.com/ue2ks7ux" target="_blank" rel="noopener">🎃 Fixing your Data Analytic Nightmares</a>
+            <p class="year-list__desc">Chiara Montecchiari and Zara Kukkamaa of Luxid on attribution, KPIs and reporting.</p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Talk</span><br>Luxid, Helsinki</div>
+        </li>
+        <li class="year-list__row">
+          <span class="year-list__date">22 Sep</span>
+          <div>
+            <a class="year-list__title" href="https://luma.com/epicenter-h1x3" target="_blank" rel="noopener">🔥 Epicenter AI Campfire: Vibe Coding for Marketing &amp; Growth Leaders</a>
+            <p class="year-list__desc">Hands-on: from an idea in plain words to a working tool, with live demos.</p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Workshop</span><br>Epicenter, Mikonkatu 9</div>
+        </li>
+        <li class="year-list__row">
+          <span class="year-list__date">9 Jul</span>
+          <div>
+            <a class="year-list__title" href="https://www.linkedin.com/events/7478425340193804291/" target="_blank" rel="noopener">🎤 An Awesome Karaoke Summer Night</a>
+            <p class="year-list__desc">Summer karaoke with marketing, sales, tech and startup people.</p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Karaoke</span><br>Kraken, Hietaniemenkatu 2</div>
+        </li>
+        <li class="year-list__row">
+          <span class="year-list__date">7 May</span>
+          <div>
+            <a class="year-list__title" href="https://luma.com/tezpxzhn" target="_blank" rel="noopener">⚡ Marketing Automation in Practice: Real Stories from Finnish Tech</a>
+            <p class="year-list__desc">Practitioners from Wolt and Singa on how marketing automation runs day to day.</p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Talk</span><br>HEI school, Vuorikatu 16</div>
+        </li>
+        <li class="year-list__row">
+          <span class="year-list__date">29 Apr</span>
+          <div>
+            <a class="year-list__title" href="https://www.linkedin.com/events/7450897203725959169/" target="_blank" rel="noopener">🎤 The Awesome Karaoke Pre-Vappu Meetup</a>
+            <p class="year-list__desc">Karaoke and drinks to warm up for Vappu.</p>
+          </div>
+          <div class="year-list__where"><span class="year-list__kind">Karaoke</span><br>Kraken, Hietaniemenkatu 2</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Event photo">
+    <img class="lightbox__img" id="lightboxImg" alt="">
+    <button type="button" class="lightbox__btn lightbox__btn--close" data-act="close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox__btn lightbox__btn--prev" data-act="prev" aria-label="Previous photo">&larr;</button>
+    <button type="button" class="lightbox__btn lightbox__btn--next" data-act="next" aria-label="Next photo">&rarr;</button>
+    <p class="lightbox__count" id="lightboxCount" aria-live="polite"></p>
+  </dialog>
+
   <!-- What people say -->
   <section class="events-social" id="what-people-say">
     <div class="events-social__head">
@@ -1587,6 +1865,46 @@
       // scroll events ride on animation frames, which some browsers pause; a slow timer catches what they miss
       timer = setInterval(reveal, 400);
       reveal();
+    })();
+  </script>
+  <script>
+    // Photos open big. Arrow keys and the two round buttons move between them, Esc or a click outside closes.
+    (function () {
+      var box = document.getElementById('lightbox');
+      var shots = [].slice.call(document.querySelectorAll('#shots .shots__item'));
+      if (!box || !box.showModal || !shots.length) return;
+      var img = document.getElementById('lightboxImg');
+      var count = document.getElementById('lightboxCount');
+      var at = 0, opener = null;
+      function show(i) {
+        at = (i + shots.length) % shots.length;
+        var small = shots[at].querySelector('img');
+        img.src = shots[at].dataset.full;
+        img.alt = small ? small.alt : '';
+        count.textContent = (at + 1) + ' / ' + shots.length;
+      }
+      shots.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          opener = b;
+          show(i);
+          box.showModal();
+          document.documentElement.style.overflow = 'hidden';
+        });
+      });
+      box.addEventListener('click', function (e) {
+        var act = e.target.dataset && e.target.dataset.act;
+        if (act === 'prev') show(at - 1);
+        else if (act === 'next') show(at + 1);
+        else if (e.target !== img) box.close();
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      box.addEventListener('close', function () {
+        document.documentElement.style.overflow = '';
+        if (opener) opener.focus();
+      });
     })();
   </script>
 </body>
