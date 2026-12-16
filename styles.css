@@ -302,7 +302,10 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; font-weight
   position: absolute;
   top: calc(100% + 1rem);
   right: -2.5rem;
-  width: 20rem;
+  /* grow with the text: menu links never wrap (.nav__links a), so a fixed width let descriptions spill out */
+  width: max-content;
+  min-width: 20rem;
+  max-width: calc(100vw - 2rem);
   background: var(--white);
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-lg);
@@ -1271,6 +1274,8 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; font-weight
     display: none;
   }
   .nav__dropdown-menu::before { display: none; }
+  .nav__dropdown-menu { min-width: 0; max-width: none; }
+  .nav__links .nav__dropdown-item { white-space: normal; }
   .nav__dropdown.open .nav__dropdown-menu { display: block; }
   .nav__dropdown-icon { width: 1.75rem; height: 1.75rem; font-size: 1.1rem; }
 
