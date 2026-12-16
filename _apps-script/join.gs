@@ -80,6 +80,10 @@ function doPost(e) {
       lookingFor: clip(d.lookingFor, 2000).trim()
     };
 
+    if (!/linkedin\.com\/./i.test(row.linkedin)) return out({ ok: false, error: 'linkedin missing' });
+    if (!row.foundUs || !row.lookingFor) return out({ ok: false, error: 'answers missing' });
+    if (d.place === 'outside' && !row.country) return out({ ok: false, error: 'country missing' });
+
     var status = isMember(email) ? 'member' : (d.place === 'outside' ? 'review' : 'welcome');
     var result = { member: 'Already a member: sent to log in', welcome: 'Got the invite link', review: 'Outside Europe: emailed Anna' }[status];
 

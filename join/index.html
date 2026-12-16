@@ -228,8 +228,8 @@
             <input type="email" id="joinEmail" name="email" maxlength="200" autocomplete="email" required>
           </div>
           <div>
-            <label class="vol__label" for="joinLi">LinkedIn <span>(optional)</span></label>
-            <input type="url" id="joinLi" name="linkedin" maxlength="300" placeholder="linkedin.com/in/you">
+            <label class="vol__label" for="joinLi">LinkedIn</label>
+            <input type="url" id="joinLi" name="linkedin" maxlength="300" placeholder="linkedin.com/in/you" required>
           </div>
         </div>
 
@@ -240,7 +240,7 @@
             <label class="vol__chip"><input type="radio" name="place" value="europe"><span><i aria-hidden="true">🇪🇺</i>Elsewhere in Europe</span></label>
             <label class="vol__chip"><input type="radio" name="place" value="outside"><span><i aria-hidden="true">🌍</i>Outside Europe</span></label>
             <div class="vol__city" id="joinCountryWrap" hidden>
-              <input type="text" id="joinCountry" name="country" maxlength="80" autocomplete="country-name" aria-label="Which country?" placeholder="Which country?">
+              <input type="text" id="joinCountry" name="country" maxlength="80" autocomplete="country-name" aria-label="Which country?" placeholder="Which country?" required>
             </div>
           </div>
         </fieldset>
@@ -251,12 +251,12 @@
         </label>
 
         <div class="vol__row">
-          <label class="vol__label" for="joinFound">How did you find us? <span>(did someone recommend us? optional)</span></label>
-          <input type="text" id="joinFound" name="foundUs" maxlength="1000">
+          <label class="vol__label" for="joinFound">How did you find us? <span>(did someone recommend us?)</span></label>
+          <input type="text" id="joinFound" name="foundUs" maxlength="1000" required>
         </div>
         <div class="vol__row">
-          <label class="vol__label" for="joinLooking">What are you looking for in the community? <span>(optional)</span></label>
-          <input type="text" id="joinLooking" name="lookingFor" maxlength="2000" placeholder="A new job, marketing friends, advice on a campaign…">
+          <label class="vol__label" for="joinLooking">What are you looking for in the community?</label>
+          <input type="text" id="joinLooking" name="lookingFor" maxlength="2000" required placeholder="A new job, marketing friends, advice on a campaign…">
         </div>
 
         <div class="vol__trap" aria-hidden="true">
@@ -355,6 +355,12 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) return fail('That email does not look right.', emailEl);
         var place = form.querySelector('input[name=place]:checked');
         if (!place) return fail('Tell us where you are based.');
+        var li = document.getElementById('joinLi');
+        if (!/linkedin\.com\/./i.test(li.value)) return fail('Add the link to your LinkedIn profile.', li);
+        if (place.value === 'outside' && !document.getElementById('joinCountry').value.trim()) return fail('Tell us which country you are in.', document.getElementById('joinCountry'));
+        var found = document.getElementById('joinFound'), looking = document.getElementById('joinLooking');
+        if (!found.value.trim()) return fail('Tell us how you found us.', found);
+        if (!looking.value.trim()) return fail('Tell us what you are looking for.', looking);
         var answer = {
           email: emailEl.value.trim(),
           linkedin: document.getElementById('joinLi').value.trim(),
