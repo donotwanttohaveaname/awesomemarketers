@@ -131,6 +131,13 @@
     .vol__done a:not(.btn) { color: var(--purple); font-weight: 600; }
     .is-welcome .vol__form, .is-member .vol__form, .is-review .vol__form { display: none; }
     .is-welcome #joinWelcome, .is-member #joinMember, .is-review #joinReview { display: block; animation: volIn .28s ease both; }
+    .join__note p { color: var(--gray-700); font-size: 1.05rem; line-height: 1.65; margin: 0 0 0.875rem; max-width: 34rem; }
+    .join__note .page-hero__title { margin-bottom: 1.25rem; }
+    .join__note a { color: var(--purple); font-weight: 600; }
+    .join__sign { font-family: var(--font-heading); font-weight: 600; color: var(--gray-900) !important; }
+    .join__sign a { font-family: var(--font-body); font-weight: 500; }
+    .join__ps { font-size: 0.95rem !important; color: var(--gray-500) !important; margin-top: 1.25rem !important; }
+    .join__ps a { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -209,22 +216,21 @@
   </nav>
 
   <section class="vol">
-    <div class="vol__intro">
-      <h1 class="page-hero__title">Join 2,000 marketers <span class="gradient-text">on Slack</span></h1>
-      <p class="page-hero__desc">Members share job openings, ask for advice on campaigns and tools, and give feedback on each other's work. Free, in English and run by volunteers since 2019.</p>
-      <ul class="vol__did">
-        <li><span aria-hidden="true">💼</span>Job openings and freelance briefs, posted by members</li>
-        <li><span aria-hidden="true">💬</span>Straight answers about marketing in Finland, from people who have done it</li>
-        <li><span aria-hidden="true">🎪</span>First to hear about events and the salary report</li>
-      </ul>
-      <p class="vol__note">Already a member? <a href="https://awesome-marketers.slack.com" target="_blank" rel="noopener">Log in to Slack</a>. Your answers go to a private sheet only Anna sees. Want them deleted? <a href="mailto:anna@awesomemarketers.fi">anna@awesomemarketers.fi</a></p>
+    <div class="vol__intro join__note">
+      <h1 class="page-hero__title">Join the Awesome Marketers <span class="gradient-text">Slack</span></h1>
+      <p>We're a community of about 2,000 marketers from all industries and backgrounds, most of us in Finland. Join to ask questions, share ideas, find advice and find new marketing friends!</p>
+      <p>Fill in the form and you'll get the Slack invite link straight away. If you live outside Europe, I'll read your answers myself and get back to you by email.</p>
+      <p>Welcome!</p>
+      <p class="join__sign">Anna Pogrebniak <a href="https://www.linkedin.com/in/annapogrebniak/" target="_blank" rel="noopener">(connect on LinkedIn)</a></p>
+      <p class="join__ps">P.S. Already a member? Log in at <a href="https://awesome-marketers.slack.com" target="_blank" rel="noopener">awesome-marketers.slack.com</a><br>
+      P.P.S. Use your personal email address in case your workplace changes. Your answers stay in a private sheet only I see.</p>
     </div>
 
     <div class="vol__card" id="joinCard">
       <form class="vol__form" id="joinForm" novalidate>
         <div class="vol__grid vol__grid--2">
           <div>
-            <label class="vol__label" for="joinEmail">Email <span>(personal works best)</span></label>
+            <label class="vol__label" for="joinEmail">Email</label>
             <input type="email" id="joinEmail" name="email" maxlength="200" autocomplete="email" required>
           </div>
           <div>
@@ -284,7 +290,7 @@
         <div class="vol__help">
           <p class="vol__help-title">Can't log in?</p>
           <ul>
-            <li><a href="https://www.linkedin.com/in/annapogrebniak/" target="_blank" rel="noopener">DM Anna on LinkedIn</a> and she'll sort it out</li>
+            <li><a href="https://www.linkedin.com/in/annapogrebniak/" target="_blank" rel="noopener">DM me on LinkedIn</a> and I'll sort it out</li>
             <li>Or <button type="button" class="vol__linkbtn" id="joinAgain">sign up with a different email</button></li>
           </ul>
         </div>
@@ -292,7 +298,7 @@
 
       <div class="vol__done" id="joinReview" tabindex="-1">
         <h2>Thank you 🧡</h2>
-        <p>The community is mostly marketers in Finland and the rest of Europe, so Anna looks at sign-ups from further away herself. She has your details and the email you gave.</p>
+        <p>Most of us are in Finland and the rest of Europe, so I read sign-ups from further away myself. I'll get back to you by email soon.</p>
       </div>
     </div>
   </section>
