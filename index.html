@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208b">
+  <link rel="stylesheet" href="styles.css?v=20261216a">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="03433979-1ae8-4c85-9096-8b4da9cf02b3"></script>
 <script type="application/ld+json">
 {
@@ -88,7 +88,19 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav__links" id="navLinks">
-        <li><a href="/people/">Who We Are</a></li>
+        <li class="nav__dropdown nav__dropdown--start">
+          <button class="nav__dropdown-toggle" aria-expanded="false">Who We Are <span class="nav__dropdown-arrow">▾</span></button>
+          <div class="nav__dropdown-menu">
+            <a href="/people/" class="nav__dropdown-item">
+              <span class="nav__dropdown-icon">🧡</span>
+              <div><span class="nav__dropdown-title">Our people</span><span class="nav__dropdown-desc">The volunteers behind the community</span></div>
+            </a>
+            <a href="/volunteer/" class="nav__dropdown-item">
+              <span class="nav__dropdown-icon">🙋</span>
+              <div><span class="nav__dropdown-title">Join as a volunteer</span><span class="nav__dropdown-desc">Help with events, data, design or Slack</span></div>
+            </a>
+          </div>
+        </li>
         <li><a href="/manifesto/">Manifesto</a></li>
         <li><a href="/events/">Events</a></li>
         <li><a href="/marketing-salary-finland-2026/">Salary Report 2026</a></li>

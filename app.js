@@ -20,14 +20,33 @@ navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => navLinks.classList.remove('active'));
 });
 
-// Mobile dropdown toggle
-const dropdownToggle = document.querySelector('.nav__dropdown-toggle');
-if (dropdownToggle) {
-  dropdownToggle.addEventListener('click', () => {
-    const dropdown = dropdownToggle.closest('.nav__dropdown');
-    dropdown.classList.toggle('open');
+// Dropdowns in the nav ("Who We Are", "Other important things"): hover opens them on
+// desktop, a tap or click opens them everywhere, and only one is open at a time
+const dropdowns = document.querySelectorAll('.nav__dropdown');
+function closeDropdowns(except) {
+  dropdowns.forEach(d => {
+    if (d === except) return;
+    d.classList.remove('open');
+    const b = d.querySelector('.nav__dropdown-toggle');
+    if (b) b.setAttribute('aria-expanded', 'false');
   });
 }
+dropdowns.forEach(dropdown => {
+  const toggle = dropdown.querySelector('.nav__dropdown-toggle');
+  if (!toggle) return;
+  toggle.addEventListener('click', () => {
+    const open = !dropdown.classList.contains('open');
+    closeDropdowns(dropdown);
+    dropdown.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav__dropdown')) closeDropdowns();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDropdowns();
+});
 
 // ===== COUNTER ANIMATION =====
 function animateCounters() {

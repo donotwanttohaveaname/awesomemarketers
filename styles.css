@@ -318,8 +318,14 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; font-weight
   right: 0;
   height: 1rem;
 }
-.nav__dropdown:hover .nav__dropdown-menu {
+.nav__dropdown:hover .nav__dropdown-menu,
+.nav__dropdown.open .nav__dropdown-menu {
   display: block;
+}
+/* "Who We Are" sits first in the row, so its menu opens to the right of the toggle */
+.nav__dropdown--start .nav__dropdown-menu {
+  left: -1rem;
+  right: auto;
 }
 .nav__dropdown-item {
   display: flex;
