@@ -8,8 +8,8 @@
  * /exec URL (in ENDPOINT in join/index.html):
  *   https://script.google.com/macros/s/AKfycbyHF3w7d2gafSanjLik7g83ueoT54iulA2lXyGXXRGt-oUMDq8xVFLl9ZAYJMgkFEQL/exec
  * Private sheet: https://docs.google.com/spreadsheets/d/1cdztaYzOInwEfF9jQcthVi3p-YqwNqbRwifHosswMA0/edit
- * Members tab refresh: Slack admin > export members CSV, keep status Member/Admin/Primary Owner,
- *   paste the emails into column A from A2 down (clear the old ones first).
+ * Members tab refresh (only needed for people who join Slack some other way): Slack admin > export
+ *   members CSV, keep status Member/Admin/Primary Owner, paste the emails into column A from A2 down.
  *
  * What it does with each sign-up:
  *   1. email already on the "Members" tab  -> answers {status:'member'}; the page sends them to log in
@@ -19,6 +19,8 @@
  * The Slack invite link lives only here, so it never sits in the public page source.
  *
  * Members tab: one email per row in column A (header in A1). Matching ignores case and spaces.
+ * Everyone who gets the invite link from the form is added to Members automatically (column B says so).
+ * Outside-Europe sign-ups are not added: add them by hand once Anna lets them in.
  *
  * First time only: run setup() once from the editor. It creates the private sheet
  * "Slack sign-ups (private)" and stores its id in Script properties (SHEET_ID).
@@ -92,6 +94,8 @@ function doPost(e) {
     try {
       book().getSheetByName('Sign-ups').appendRow([new Date(), email, row.linkedin, place, row.country,
         row.marketer, row.foundUs, row.lookingFor, result]);
+      // they got the invite link, so from now on treat them as a member
+      if (status === 'welcome') book().getSheetByName('Members').appendRow([email.toLowerCase(), 'Got the link via /join/ ' + Utilities.formatDate(new Date(), 'Europe/Helsinki', 'yyyy-MM-dd')]);
     } finally {
       lock.releaseLock();
     }
