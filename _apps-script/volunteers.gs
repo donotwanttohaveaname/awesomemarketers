@@ -24,7 +24,7 @@ var NOTIFY_TO = 'anna@awesomemarketers.fi';
 var SHEET_TITLE = 'Volunteer sign-ups (private)';
 var MIN_FILL_MS = 4000;   // nobody reads the page and fills the form faster than this
 
-var HEADERS = ['When', 'Name', 'Email', 'LinkedIn', 'Wants to help with', 'Where', 'City', 'Time', 'In their words', 'Replied?'];
+var HEADERS = ['When', 'Name', 'Email', 'LinkedIn', 'Wants to help with', 'Where', 'City', 'Time', 'In their words', 'Replied?', 'Why volunteer', 'What they want to do'];   // the last two since 18 Dec 2026; 'In their words' was the optional note the form had before
 
 function setup() {
   var props = PropertiesService.getScriptProperties();
@@ -68,10 +68,15 @@ function doPost(e) {
     var time = clip(d.time, 80);
     var note = clip(d.note, 2000).trim();
 
+    var why = clip(d.why, 2000).trim();
+    var what = clip(d.what, 2000).trim();
+    // both are required on the page; a page opened before 18 Dec 2026 doesn't send them at all and still gets through
+    if (('why' in d || 'what' in d) && (!why || !what)) return out({ ok: false, error: 'answers missing' });
+
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      sheet().appendRow([new Date(), name, email, linkedin, help, where, city, time, note, '']);
+      sheet().appendRow([new Date(), name, email, linkedin, help, where, city, time, note, '', why, what]);
     } finally {
       lock.releaseLock();
     }
@@ -92,8 +97,14 @@ function doPost(e) {
           'Where: ' + (where || '(nothing ticked)') + (city ? ' (city: ' + city + ')' : ''),
           'Time: ' + (time || '(not said)'),
           '',
-          'In their words:',
-          note || '(nothing written)',
+          'Why they want to volunteer:',
+          why || '(not asked)',
+          '',
+          'What they want to do:',
+          what || '(not asked)',
+          note ? '\nAlso: ' + note : '',
+          '',
+          'After sending, they were shown your calendar to book a call.',
           '',
           'Hit reply to answer them directly.',
           'All sign-ups: https://docs.google.com/spreadsheets/d/' + sheetId() + '/edit'
@@ -121,7 +132,9 @@ function sheetId() {
 
 function sheet() {
   var ss = SpreadsheetApp.openById(sheetId());
-  return ss.getSheetByName('Sign-ups') || ss.getSheets()[0];
+  var sh = ss.getSheetByName('Sign-ups') || ss.getSheets()[0];
+  if (sh.getLastColumn() < HEADERS.length) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');   // columns added later
+  return sh;
 }
 
 function clip(v, n) { return String(v == null ? '' : v).slice(0, n); }
