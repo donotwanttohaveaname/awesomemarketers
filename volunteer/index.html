@@ -228,11 +228,11 @@
         <div class="vol__row vol__ask">
           <div>
             <label class="vol__label" for="volWhy">Why do you want to volunteer?</label>
-            <textarea id="volWhy" name="why" rows="3" maxlength="2000" required></textarea>
+            <textarea id="volWhy" name="why" rows="3" minlength="40" maxlength="2000" required placeholder="A sentence or two, at least 40 characters"></textarea>
           </div>
           <div>
             <label class="vol__label" for="volWhat">What do you want to do?</label>
-            <textarea id="volWhat" name="what" rows="3" maxlength="2000" required placeholder="An idea you want to run with, a skill to practise, a venue you can get us into"></textarea>
+            <textarea id="volWhat" name="what" rows="3" minlength="40" maxlength="2000" required placeholder="An idea you want to run with, a skill to practise, a venue you can get us into"></textarea>
           </div>
         </div>
 
@@ -339,8 +339,11 @@
         if (!nameEl.value.trim()) return fail('Tell us your name first.', nameEl);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) return fail('That email does not look right. Anna needs it to reply.', emailEl);
         var whyEl = document.getElementById('volWhy'), whatEl = document.getElementById('volWhat');
-        if (!whyEl.value.trim()) return fail('Tell us why you want to volunteer.', whyEl);
-        if (!whatEl.value.trim()) return fail('Tell us what you want to do.', whatEl);
+        var MIN = 40, whyLen = whyEl.value.trim().length, whatLen = whatEl.value.trim().length;
+        if (!whyLen) return fail('Tell us why you want to volunteer.', whyEl);
+        if (whyLen < MIN) return fail('Tell us a bit more about why: at least ' + MIN + ' characters, you have ' + whyLen + '.', whyEl);
+        if (!whatLen) return fail('Tell us what you want to do.', whatEl);
+        if (whatLen < MIN) return fail('Tell us a bit more about what you want to do: at least ' + MIN + ' characters, you have ' + whatLen + '.', whatEl);
         var help = Array.prototype.map.call(form.querySelectorAll('input[name=help]:checked'), function (c) { return c.value; });
         var where = Array.prototype.map.call(form.querySelectorAll('input[name=where]:checked'), function (c) { return c.value; });
         var time = form.querySelector('input[name=time]:checked');
