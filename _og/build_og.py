@@ -22,11 +22,11 @@ OUT = os.path.join(ROOT, "og")
 TMP = os.path.join(ROOT, "_og", "_tmp")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-MEMBERS = "1,823"
+MEMBERS = "1,916"
 
 PAGES = [
  dict(slug="home", path="index.html", ch="general",
-   q="wait, there are 1,823 of us in here?",
+   q="wait, there are 1,916 of us in here?",
    big=MEMBERS, line="Finland's largest marketing community. Free, since 2019."),
 
  dict(slug="people", path="people/index.html", ch="introductions",
